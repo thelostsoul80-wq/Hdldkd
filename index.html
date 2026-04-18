@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة تحكم USDT</title>
+    <style>
+        body { background: #0a0a0a; color: #00ff41; font-family: 'Courier New', monospace; padding: 20px; }
+        .box { border: 1px solid #00ff41; padding: 20px; border-radius: 5px; background: rgba(0,255,65,0.05); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #00ff41; padding: 12px; text-align: center; font-size: 13px; }
+        th { background: #00ff41; color: #000; }
+        .amount { color: #fff; font-weight: bold; font-size: 16px; }
+        .status { margin-bottom: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="status">● حالة النظام: متصل بقاعدة بيانات Render</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>المرسل</th>
+                    <th>المستقبل</th>
+                    <th>المبلغ (USDT)</th>
+                    <th>التاريخ</th>
+                </tr>
+            </thead>
+            <tbody id="logs"></tbody>
+        </table>
+    </div>
+
+    <script>
+        async function refresh() {
+            try {
+                // استبدل الرابط برابط الـ Web Service الخاص بك بعد رفعه على Render
+                const res = await fetch('https://your-app-name.onrender.com/api/logs');
+                const data = await res.json();
+                document.getElementById('logs').innerHTML = data.map(d => `
+                    <tr>
+                        <td>${d.sender.slice(0,10)}...</td>
+                        <td>${d.receiver.slice(0,10)}...</td>
+                        <td class="amount">${d.amount}</td>
+                        <td>${new Date(d.created_at).toLocaleString()}</td>
+                    </tr>
+                `).join('');
+            } catch (e) { console.log("جاري التحديث..."); }
+        }
+        setInterval(refresh, 5000);
+        refresh();
+    </script>
+</body>
+</html>
